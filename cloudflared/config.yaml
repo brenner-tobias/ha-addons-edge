@@ -1,5 +1,5 @@
 name: Cloudflared
-version: 6d770c9
+version: 78e4fc0
 breaking_versions:
 - 5.3.7
 - 6.0.0
