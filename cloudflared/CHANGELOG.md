@@ -1,4 +1,12 @@
 # Changelog since v7.0.23
+- Merge pull request #1131 from homeassistant-apps/test/isolate-shell-cases
+
+test: isolate shell cases and make setup failures visible 
+- Isolate shell tests and report fixture failures
+
+Run each case with errexit in its own subshell so a failed assertion or setup does not hide later results. Use real jq filters in the Bashio mock and document how to run the fixture suite.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Merge pull request #1127 from martincortina/feat/allow-cloudflared-label
 
 Allow --label in run_parameters 
