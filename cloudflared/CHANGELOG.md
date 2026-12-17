@@ -1,4 +1,7 @@
 # Changelog since v7.0.23
+- ⬆️ Update cloudflared to v2026.12.1 (#1135)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 
 - Merge pull request #1131 from homeassistant-apps/test/isolate-shell-cases
 
 test: isolate shell cases and make setup failures visible 
