@@ -1,4 +1,7 @@
 # Changelog since v7.0.23
+- ⬆️ Update cloudflared to v2026.12.2 (#1136)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 
 - ⬆️ Update cloudflared to v2026.12.1 (#1135)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 
