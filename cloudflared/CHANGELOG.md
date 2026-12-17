@@ -1,31 +1,21 @@
-# Changelog since v7.0.23
-- ⬆️ Update cloudflared to v2026.12.2 (#1136)
+# Changelog since v7.1.0
+- Merge pull request #1132 from homeassistant-apps/fix/redact-startup-logs
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 
-- ⬆️ Update cloudflared to v2026.12.1 (#1135)
+fix: keep tunnel credentials out of startup logs 
+- Fix ShellCheck notes in startup logging changes
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 
-- Merge pull request #1131 from homeassistant-apps/test/isolate-shell-cases
-
-test: isolate shell cases and make setup failures visible 
-- Isolate shell tests and report fixture failures
-
-Run each case with errexit in its own subshell so a failed assertion or setup does not hide later results. Use real jq filters in the Bashio mock and document how to run the fixture suite.
+Let ShellCheck follow the shared config helper via its existing source directives, and document intentionally indirect test mocks. Document the matching local ShellCheck command.
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
-- Merge pull request #1127 from martincortina/feat/allow-cloudflared-label
+- Protect configuration reads through real Bashio logging
 
-Allow --label in run_parameters 
-- Merge branch 'main' into feat/allow-cloudflared-label 
-- Merge pull request #1130 from homeassistant-apps/pr_trigger
+Limit verbose logging only during configuration reads so Bashio cannot dump API responses or config arguments. Preserve app traces, errors, tunnel arguments, and ingress behavior.
 
-Use pull_request trigger for PR Labels workflow 
-- Fix CI error 
-- Merge branch 'main' into feat/allow-cloudflared-label 
-- ⬆️ Update cloudflared to v2026.12.0 (#1129)
+Replace mock-only redaction checks with real-Bashio integration tests for both tunnel modes and read failures. Run them in both architecture images and document the logging boundary.
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 
-- Allow --label in run_parameters 
-- ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v21.1.1 (#1126)
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Redact tunnel credentials from startup logs
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> 
+Avoid logging the tunnel command, credential file, app route objects, or generated ingress config. Extract user-controlled JSON quietly so trace-level helper logging cannot expose its input. Add synthetic-marker coverage for the token, routes, and credentials.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
