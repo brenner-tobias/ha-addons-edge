@@ -1,4 +1,19 @@
 # Changelog since v7.1.0
+- Merge pull request #1134 from homeassistant-apps/fix/preserve-run-parameters
+
+fix: preserve spaces in cloudflared run parameters 
+- Fix ShellCheck note in run parameter tests
+
+Document the config-read mock that readRunParameters calls indirectly, matching the targeted SC2329 directives used by the startup logging tests. Clarify that each run parameter option belongs in its own list item.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Preserve configured Cloudflared run arguments
+
+Read run_parameters once as a JSON list and preserve each value as one argument in the launcher and prepare-time log-level parser. Keep verbose config logging protected, and report config-read or jq failures instead of launching with partial arguments.
+
+Add exact-argv and parser-error regressions, extend real-Bashio logging coverage, and document the one-item/one-argument contract. Follow-up to #1127.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Merge pull request #1132 from homeassistant-apps/fix/redact-startup-logs
 
 fix: keep tunnel credentials out of startup logs 
