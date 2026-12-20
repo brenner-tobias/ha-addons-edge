@@ -1,4 +1,13 @@
 # Changelog since v7.1.0
+- Merge pull request #1149 from homeassistant-apps/renovate/major-app-base-image
+
+⬆️ Update ghcr.io/hassio-addons/base Docker tag to v22 
+- ⬆️ Update yq to 4.54.1-r1 for Alpine 3.25
+
+Base image v22 moves to Alpine 3.25, which no longer ships yq-go 4.53.3-r2, breaking the image build. Also point the Renovate repology lookup at alpine_3_25 so the pin tracks the base image's Alpine release.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v22 
 - Merge pull request #1146 from homeassistant-apps/fix/s6-user-bundle-warning
 
 fix: migrate the s6 user bundle to the supported directory 
