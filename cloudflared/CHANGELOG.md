@@ -1,7 +1,16 @@
 # Changelog since v7.1.0
+- Merge pull request #1138 from homeassistant-apps/fix/retry-final-backoff
+
+fix: skip backoff after the final Cloudflare API attempt 
+- Merge branch 'main' into fix/retry-final-backoff 
 - Merge pull request #1134 from homeassistant-apps/fix/preserve-run-parameters
 
 fix: preserve spaces in cloudflared run parameters 
+- Skip backoff after the final retry attempt
+
+Count total attempts in runWithRetry and sleep only when another attempt remains, so exhausted Cloudflare API calls fail 16 seconds sooner. Report the final failure without announcing a retry, and cover exhaustion and transient failures with recorded delays.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Fix ShellCheck note in run parameter tests
 
 Document the config-read mock that readRunParameters calls indirectly, matching the targeted SC2329 directives used by the startup logging tests. Clarify that each run parameter option belongs in its own list item.
