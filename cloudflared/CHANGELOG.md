@@ -1,4 +1,6 @@
 # Changelog since v7.1.0
+- Merge pull request #1147 from homeassistant-apps/fix/wait-for-dns 
+- Merge branch 'main' into fix/wait-for-dns 
 - Merge pull request #1141 from homeassistant-apps/docs/remote-tunnel-options 
 - Merge branch 'main' into docs/remote-tunnel-options 
 - Merge pull request #1140 from homeassistant-apps/refactor/typed-ingress-json 
@@ -15,6 +17,35 @@ fix: skip backoff after the final Cloudflare API attempt
 - Merge pull request #1134 from homeassistant-apps/fix/preserve-run-parameters
 
 fix: preserve spaces in cloudflared run parameters 
+- Keep DNS wait changes apart from other open PRs
+
+#1138, #1139, #1140 and #1141 edit the lines next to where the DNS wait
+call and its test case were added, and #1138 uses an array called
+warnings that ShellCheck mixes up with the test counter of the same name.
+
+Wait for DNS first in the remote branch, move the test case to its own
+block before the summary, and give its counters distinct names. Every
+open PR now merges cleanly with this branch, and the combined tree passes
+ShellCheck and the shell tests.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Wait for DNS before connecting to Cloudflare
+
+After a power outage, Home Assistant can start the app before the router
+provides DNS. Local mode then failed its Cloudflare API retries and remote
+mode failed edge discovery, so the app stopped with an error.
+
+Supervisor's watchdog is off by default, and when enabled it only allows ten
+restarts per 30 minutes. Fast failing restarts used up that budget before
+the network came back, leaving the tunnel down until someone restarted it.
+
+Wait without a time limit until either region1.v2.argotunnel.com or
+api.cloudflare.com resolves, in both modes. Normal starts do not wait, and
+the warning repeats every minute while DNS is unavailable.
+
+Refs #1096
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Clarify which options apply to remote tunnels
 
 A tunnel token moves routing to Cloudflare, but post_quantum,
