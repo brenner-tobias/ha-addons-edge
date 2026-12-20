@@ -1,7 +1,12 @@
 # Changelog since v7.1.0
+- Merge pull request #1148 from homeassistant-apps/docs/watchdog
+
+feat: add a health check so the watchdog restarts a disconnected tunnel 
+- Merge branch 'main' into docs/watchdog 
 - Merge pull request #1145 from homeassistant-apps/docs/ipv6-trusted-proxy
 
 docs: add the IPv6 trusted proxy range 
+- Merge branch 'main' into docs/watchdog 
 - Merge branch 'main' into docs/ipv6-trusted-proxy 
 - Merge pull request #1149 from homeassistant-apps/renovate/major-app-base-image
 
@@ -9,6 +14,25 @@ docs: add the IPv6 trusted proxy range
 - ⬆️ Update yq to 4.54.1-r1 for Alpine 3.25
 
 Base image v22 moves to Alpine 3.25, which no longer ships yq-go 4.53.3-r2, breaking the image build. Also point the Renovate repology lookup at alpine_3_25 so the pin tracks the base image's Alpine release.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Report health within seconds and clarify the watchdog docs
+
+Check every 5 seconds during the first 30 seconds, so the app reports
+healthy right after it starts and the Supervisor's Start button stops
+spinning sooner, as the Tailscale app does. The pinned Hadolint 2.4.0
+rejects --start-interval, so switch CI to hadolint/hadolint-action v3.5.0
+(Hadolint 2.15.1), the maintained successor with the same inputs and the
+same info failure threshold.
+
+In the docs, say that the health is reported every 30 seconds, that Home
+Assistant restarts the app after 3 unhealthy reports in a row or when it
+stops unexpectedly, and that health check restarts cannot reach the
+Supervisor's restart limit, which only matters if the app keeps stopping
+right after it starts.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Merge branch 'main' into docs/watchdog
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v22 
@@ -38,6 +62,38 @@ Co-authored-by: Felipe Santos <felipecassiors@gmail.com>
 - Merge pull request #1134 from homeassistant-apps/fix/preserve-run-parameters
 
 fix: preserve spaces in cloudflared run parameters 
+- Drop --start-interval from the health check for CI's Hadolint
+
+The pinned Hadolint 2.4.0 in CI rejects the flag. Without it, the first
+check runs after one 30 second interval, which is still well within the 120
+seconds the Supervisor waits for the first health state.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Add a health check so the Supervisor watchdog can restart a dead tunnel
+
+The app had no Docker health check, so the watchdog could not react to a
+tunnel that stays disconnected. cloudflared's /ready endpoint fails during
+every short outage and while waiting for the first-time login, so the new
+check only reports unhealthy if the tunnel
+
+- was connected once, but has been disconnected for more than 5 minutes
+- never connected within 1 hour after the first health check ran
+
+The first health state is reported within seconds after the start, which the
+Supervisor waits for. Document the watchdog in DOCS.md and run the new shell
+tests in CI.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Document the watchdog toggle and its limits
+
+Users expect the watchdog to bring the tunnel back after an outage, but it
+is off by default, Supervisor caps automatic restarts, and it never checks
+the tunnel connection. Explain how to enable it, what can still leave the
+app stopped, and why the app has no health check.
+
+Refs #1096
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Keep DNS wait changes apart from other open PRs
 
 #1138, #1139, #1140 and #1141 edit the lines next to where the DNS wait
