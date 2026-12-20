@@ -1,4 +1,6 @@
 # Changelog since v7.1.0
+- Merge pull request #1141 from homeassistant-apps/docs/remote-tunnel-options 
+- Merge branch 'main' into docs/remote-tunnel-options 
 - Merge pull request #1140 from homeassistant-apps/refactor/typed-ingress-json 
 - Merge branch 'main' into refactor/typed-ingress-json 
 - Merge pull request #1139 from homeassistant-apps/refactor/ha-url-detection 
@@ -6,12 +8,27 @@
 - Merge pull request #1138 from homeassistant-apps/fix/retry-final-backoff
 
 fix: skip backoff after the final Cloudflare API attempt 
+- Merge branch 'main' into docs/remote-tunnel-options 
 - Merge branch 'main' into refactor/typed-ingress-json 
 - Merge branch 'main' into refactor/ha-url-detection 
 - Merge branch 'main' into fix/retry-final-backoff 
 - Merge pull request #1134 from homeassistant-apps/fix/preserve-run-parameters
 
 fix: preserve spaces in cloudflared run parameters 
+- Clarify which options apply to remote tunnels
+
+A tunnel token moves routing to Cloudflare, but post_quantum,
+run_parameters and log_level still apply. Say so in the setup steps, the
+configuration overview, the seven tunnel_token translations and the
+remote-mode startup message instead of claiming every other option is
+ignored.
+
+Also fix the remote setup link to the HTTP server section, document that
+catch_all_service and nginx_proxy_manager are rejected together, drop
+loglevel from the list of default launcher arguments, and explain how
+log_level differs from Cloudflared's --loglevel.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Drop unreachable catch-all read check
 
 bashio::config always returns success, so the explicit failure branch
