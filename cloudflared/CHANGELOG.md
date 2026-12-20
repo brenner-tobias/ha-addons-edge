@@ -1,11 +1,46 @@
 # Changelog since v7.1.0
+- Merge pull request #1140 from homeassistant-apps/refactor/typed-ingress-json 
+- Merge branch 'main' into refactor/typed-ingress-json 
+- Merge pull request #1139 from homeassistant-apps/refactor/ha-url-detection 
+- Merge branch 'main' into refactor/ha-url-detection 
 - Merge pull request #1138 from homeassistant-apps/fix/retry-final-backoff
 
 fix: skip backoff after the final Cloudflare API attempt 
+- Merge branch 'main' into refactor/typed-ingress-json 
+- Merge branch 'main' into refactor/ha-url-detection 
 - Merge branch 'main' into fix/retry-final-backoff 
 - Merge pull request #1134 from homeassistant-apps/fix/preserve-run-parameters
 
 fix: preserve spaces in cloudflared run parameters 
+- Drop unreachable catch-all read check
+
+bashio::config always returns success, so the explicit failure branch
+could never run. Keep reading the catch-all value into a variable before
+the build.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Build local ingress JSON with typed jq arguments
+
+Split building the tunnel config from writing and validating it.
+buildCloudflaredConfig passes every configured value to a single jq call
+as --arg or --jsonargs data, keeps the route order (Home Assistant,
+additional hosts, one catch-all), and keeps an explicit
+disableChunkedEncoding false. Build, write, catch-all and additional_hosts
+read failures now stop startup with a clear message instead of being
+dropped.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Isolate Home Assistant URL detection
+
+Move port and TLS discovery into setHomeAssistantUrl and define how
+storage and configuration.yaml interact. HTTP storage is read with one jq
+call, so malformed JSON is reported as a parse failure rather than an
+unknown version, and storage version 3 (Home Assistant 2026.11+) no longer
+warns. Once a storage settings map exists it decides TLS; YAML is parsed
+only for values storage cannot provide, and null YAML certificate values
+no longer select HTTPS.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Skip backoff after the final retry attempt
 
 Count total attempts in runWithRetry and sleep only when another attempt remains, so exhausted Cloudflare API calls fail 16 seconds sooner. Report the final failure without announcing a retry, and cover exhaustion and transient failures with recorded delays.
