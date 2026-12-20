@@ -1,4 +1,8 @@
 # Changelog since v7.1.0
+- Merge pull request #1145 from homeassistant-apps/docs/ipv6-trusted-proxy
+
+docs: add the IPv6 trusted proxy range 
+- Merge branch 'main' into docs/ipv6-trusted-proxy 
 - Merge pull request #1149 from homeassistant-apps/renovate/major-app-base-image
 
 ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v22 
@@ -8,6 +12,7 @@ Base image v22 moves to Alpine 3.25, which no longer ships yq-go 4.53.3-r2, brea
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v22 
+- Merge branch 'main' into docs/ipv6-trusted-proxy 
 - Merge pull request #1146 from homeassistant-apps/fix/s6-user-bundle-warning
 
 fix: migrate the s6 user bundle to the supported directory 
@@ -23,6 +28,9 @@ fix: migrate the s6 user bundle to the supported directory
 - Merge pull request #1138 from homeassistant-apps/fix/retry-final-backoff
 
 fix: skip backoff after the final Cloudflare API attempt 
+- Apply suggestion from @felipecrs
+
+Co-authored-by: Felipe Santos <felipecassiors@gmail.com> 
 - Merge branch 'main' into docs/remote-tunnel-options 
 - Merge branch 'main' into refactor/typed-ingress-json 
 - Merge branch 'main' into refactor/ha-url-detection 
@@ -67,6 +75,20 @@ startup warning and retain compatibility with the upcoming major
 s6-overlay release.
 
 Addresses #1073
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Document the IPv6 trusted proxy range
+
+Supervisor 2026.04 enables IPv6 on its docker network for all
+installations. The app still reaches Home Assistant over IPv4 when a
+service points to homeassistant, but a service that is reached over IPv6
+arrives from the app's fd0c:ac1e:2100:: address. Home Assistant rejects
+it with 400 Bad Request unless that range is a trusted proxy.
+
+List fd0c:ac1e:2100::/48 next to 172.30.33.0/24 and explain when the
+IPv6 entry matters.
+
+Fixes #1128
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Clarify which options apply to remote tunnels
