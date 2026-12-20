@@ -1,4 +1,11 @@
 # Changelog since v7.1.0
+- Merge pull request #1142 from homeassistant-apps/build/cache-dependency-layer
+
+build: reuse the dependency layer when startup scripts change 
+- Merge remote-tracking branch 'origin/main' into agents/pr-1142-fd48e044
+
+# Conflicts:
+#	cloudflared/Dockerfile 
 - Merge pull request #1148 from homeassistant-apps/docs/watchdog
 
 feat: add a health check so the watchdog restarts a disconnected tunnel 
@@ -8,6 +15,7 @@ feat: add a health check so the watchdog restarts a disconnected tunnel
 docs: add the IPv6 trusted proxy range 
 - Merge branch 'main' into docs/watchdog 
 - Merge branch 'main' into docs/ipv6-trusted-proxy 
+- Merge branch 'main' into build/cache-dependency-layer 
 - Merge pull request #1149 from homeassistant-apps/renovate/major-app-base-image
 
 ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v22 
@@ -36,6 +44,10 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - ⬆️ Update ghcr.io/hassio-addons/base Docker tag to v22 
+- Mount build script instead of copying it
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Merge branch 'main' into build/cache-dependency-layer 
 - Merge branch 'main' into docs/ipv6-trusted-proxy 
 - Merge pull request #1146 from homeassistant-apps/fix/s6-user-bundle-warning
 
@@ -145,6 +157,16 @@ List fd0c:ac1e:2100::/48 next to 172.30.33.0/24 and explain when the
 IPv6 entry matters.
 
 Fixes #1128
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Install dependencies before copying runtime scripts
+
+Copy only build.sh before running it, then copy the rest of rootfs.
+Editing a launcher or s6 script no longer invalidates the layer that
+installs yq and downloads cloudflared, while changes to build.sh, the
+pinned versions, the architecture or the base image still rebuild it.
+
+Also replace the stale comment that said the script installs caddy.
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Clarify which options apply to remote tunnels
