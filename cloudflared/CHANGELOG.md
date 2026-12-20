@@ -1,4 +1,8 @@
 # Changelog since v7.1.0
+- Merge pull request #1146 from homeassistant-apps/fix/s6-user-bundle-warning
+
+fix: migrate the s6 user bundle to the supported directory 
+- Merge branch 'main' into fix/s6-user-bundle-warning 
 - Merge pull request #1147 from homeassistant-apps/fix/wait-for-dns 
 - Merge branch 'main' into fix/wait-for-dns 
 - Merge pull request #1141 from homeassistant-apps/docs/remote-tunnel-options 
@@ -44,6 +48,16 @@ api.cloudflare.com resolves, in both modes. Normal starts do not wait, and
 the warning repeats every minute while DNS is unavailable.
 
 Refs #1096
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Move s6 user bundle to supported directory
+
+s6-overlay 3.2.3.2 deprecates defining the user bundle under
+s6-rc.d. Move the prepare bundle to user-bundles.d to remove the
+startup warning and retain compatibility with the upcoming major
+s6-overlay release.
+
+Addresses #1073
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Clarify which options apply to remote tunnels
