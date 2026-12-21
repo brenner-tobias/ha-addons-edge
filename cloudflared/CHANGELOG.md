@@ -1,9 +1,16 @@
 # Changelog since v7.1.0
+- Merge pull request #1151 from homeassistant-apps/feat/warn-home-assistant-proxy-config 
+- Merge branch 'main' into feat/warn-home-assistant-proxy-config 
 - Merge pull request #1144 from homeassistant-apps/ci/deploy-tested-revision 
 - Merge branch 'main' into ci/deploy-tested-revision 
 - Merge pull request #1143 from homeassistant-apps/ci/read-only-lint
 
 ci: check formatting without writing and remove unused workflow wiring 
+- fix: warn about missing Home Assistant proxy settings
+
+Check Home Assistant's stored HTTP settings first and fall back to configuration.yaml. Warn when reverse proxy support or either Supervisor trusted-proxy range is missing.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Merge branch 'main' into ci/deploy-tested-revision 
 - Merge branch 'main' into ci/read-only-lint 
 - Merge pull request #1142 from homeassistant-apps/build/cache-dependency-layer
