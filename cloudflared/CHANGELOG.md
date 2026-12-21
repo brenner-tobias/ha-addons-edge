@@ -1,4 +1,32 @@
 # Changelog since v7.1.0
+- Merge pull request #1158 from homeassistant-apps/ci/shellcheck-healthcheck
+
+ci: ShellCheck the health check script 
+- Merge branch 'main' into ci/shellcheck-healthcheck 
+- Merge pull request #1157 from homeassistant-apps/docs/fix-typos-and-names
+
+docs: fix typos, outdated names and option lists 
+- ci: ShellCheck the health check script
+
+The ShellCheck action finds scripts by extension or by a shell shebang.
+rootfs/usr/bin/healthcheck has neither: its #!/command/with-contenv
+bashio shebang does not match the action's regex, so CI never checked
+it. Pass it as an additional file and add it to the local command in
+CONTRIBUTING.md.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- docs: fix typos, outdated names and option lists
+
+- Rename "Cloudflare Teams" to "Cloudflare Zero Trust" in DOCS.md and
+  the README template, and align the template intro with README.md.
+- List the notice log level.
+- List run_parameters in schema order, without the zero-width spaces in
+  --edge-bind-address, and state the --name=value form the schema
+  requires.
+- Close an unbalanced parenthesis, fix typos and remove four link
+  definitions nothing refers to (markdownlint MD053).
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Merge pull request #1154 from homeassistant-apps/docs/warn-ignored-remote-options
 
 enhancement: list ignored routing options for remote tunnels 
