@@ -1,4 +1,8 @@
 # Changelog since v7.1.0
+- Merge pull request #1159 from homeassistant-apps/test/share-shell-helpers
+
+test: share shell test helpers 
+- Merge branch 'main' into test/share-shell-helpers 
 - Merge pull request #1158 from homeassistant-apps/ci/shellcheck-healthcheck
 
 ci: ShellCheck the health check script 
@@ -6,6 +10,23 @@ ci: ShellCheck the health check script
 - Merge pull request #1157 from homeassistant-apps/docs/fix-typos-and-names
 
 docs: fix typos, outdated names and option lists 
+- test: share shell test helpers
+
+Two suites each had a copy of run_test and assert_eq, and the other two
+had their own fail. Move them to cloudflared/tests/test-helpers.sh,
+together with make_case_dir, which removes a case's temporary directory
+through an EXIT trap instead of manual rm/rmdir, and finish_tests.
+
+test_run_parameters.sh now runs each case through run_test, so every
+case reports PASS or FAIL and the suite continues after a failure.
+Launch arguments are compared with assert_eq on "${array[*]@Q}" in this
+suite and in test_startup_logging.sh.
+
+The suites keep the same cases and case names. test_healthcheck.sh is
+now executable like the other suites, and CONTRIBUTING.md describes the
+helpers.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - ci: ShellCheck the health check script
 
 The ShellCheck action finds scripts by extension or by a shell shebang.
