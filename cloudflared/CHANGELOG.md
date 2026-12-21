@@ -1,4 +1,13 @@
 # Changelog since v7.1.0
+- Merge pull request #1152 from homeassistant-apps/fix/recover-missing-tunnel-credentials
+
+fix: recover missing local tunnel credentials 
+- Merge branch 'main' into fix/recover-missing-tunnel-credentials
+
+Resolve the conflict in the shell test list by keeping both the
+credential recovery test and the proxy configuration tests from main.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Merge pull request #1151 from homeassistant-apps/feat/warn-home-assistant-proxy-config 
 - Merge branch 'main' into feat/warn-home-assistant-proxy-config 
 - Merge pull request #1144 from homeassistant-apps/ci/deploy-tested-revision 
@@ -6,6 +15,11 @@
 - Merge pull request #1143 from homeassistant-apps/ci/read-only-lint
 
 ci: check formatting without writing and remove unused workflow wiring 
+- fix: recover missing local tunnel credentials
+
+Use cloudflared tunnel token to re-fetch credentials for an existing locally managed tunnel before creating a new one. Keep creation as the fallback when credentials cannot be recovered.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - fix: warn about missing Home Assistant proxy settings
 
 Check Home Assistant's stored HTTP settings first and fall back to configuration.yaml. Warn when reverse proxy support or either Supervisor trusted-proxy range is missing.
