@@ -44,6 +44,8 @@ empty and set `additional_hosts` as [described below](#configuration).
 1. Start the app (this will overwrite any existing DNS entries matching
    `external_hostname` or `additional_hosts`)
 1. Paste the URL from the app logs in a new tab to authenticate with Cloudflare
+   If login fails or does not produce a certificate, restart the app to get a
+   new authorization link.
 1. Access your Home Assistant via the remote URL without port e.g.
    `https://ha.example.com/`
 
@@ -73,7 +75,8 @@ Trust Dashboard and provide the token to the app.
 
 Your tunnel should now be associated with the Cloudflared app. Routing changes,
 such as public hostnames and their services, must be made in the Cloudflare
-Teams dashboard.
+Teams dashboard. If local routing options are also set, the app warns which
+options it ignores; no option values are included in the warning.
 
 ## Configuration
 

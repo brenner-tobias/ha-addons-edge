@@ -1,4 +1,23 @@
 # Changelog since v7.1.0
+- Merge pull request #1154 from homeassistant-apps/docs/warn-ignored-remote-options
+
+enhancement: list ignored routing options for remote tunnels 
+- Merge remote-tracking branch 'origin/main' into docs/warn-ignored-remote-options
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+# Conflicts:
+#	cloudflared/rootfs/etc/s6-overlay/s6-rc.d/prepare/run.sh
+#	cloudflared/tests/test_config_and_set_vars.sh 
+- Merge pull request #1153 from homeassistant-apps/fix/report-cloudflare-login-failures
+
+fix: report Cloudflare login failures clearly 
+- Merge remote-tracking branch 'origin/main' into fix/report-cloudflare-login-failures
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+# Conflicts:
+#	cloudflared/tests/test_config_and_set_vars.sh 
 - Merge pull request #1152 from homeassistant-apps/fix/recover-missing-tunnel-credentials
 
 fix: recover missing local tunnel credentials 
@@ -15,6 +34,16 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 - Merge pull request #1143 from homeassistant-apps/ci/read-only-lint
 
 ci: check formatting without writing and remove unused workflow wiring 
+- fix: list ignored routing options for remote tunnels
+
+When tunnel_token is configured, report which local routing options are also set so users can find the mismatch and configure those routes in Cloudflare. Do not log configured values.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- fix: report Cloudflare login failures clearly
+
+Stop startup when cloudflared tunnel login fails or does not create its certificate, and explain how to obtain a fresh authorization link.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - fix: recover missing local tunnel credentials
 
 Use cloudflared tunnel token to re-fetch credentials for an existing locally managed tunnel before creating a new one. Keep creation as the fallback when credentials cannot be recovered.
