@@ -1,4 +1,8 @@
 # Changelog since v7.1.0
+- Merge pull request #1143 from homeassistant-apps/ci/read-only-lint
+
+ci: check formatting without writing and remove unused workflow wiring 
+- Merge branch 'main' into ci/read-only-lint 
 - Merge pull request #1142 from homeassistant-apps/build/cache-dependency-layer
 
 build: reuse the dependency layer when startup scripts change 
@@ -15,6 +19,7 @@ feat: add a health check so the watchdog restarts a disconnected tunnel
 docs: add the IPv6 trusted proxy range 
 - Merge branch 'main' into docs/watchdog 
 - Merge branch 'main' into docs/ipv6-trusted-proxy 
+- Merge branch 'main' into ci/read-only-lint 
 - Merge branch 'main' into build/cache-dependency-layer 
 - Merge pull request #1149 from homeassistant-apps/renovate/major-app-base-image
 
@@ -47,6 +52,7 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 - Mount build script instead of copying it
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Merge branch 'main' into ci/read-only-lint 
 - Merge branch 'main' into build/cache-dependency-layer 
 - Merge branch 'main' into docs/ipv6-trusted-proxy 
 - Merge pull request #1146 from homeassistant-apps/fix/s6-user-bundle-warning
@@ -157,6 +163,22 @@ List fd0c:ac1e:2100::/48 next to 172.30.33.0/24 and explain when the
 IPv6 entry matters.
 
 Fixes #1128
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Make CI lint read-only and drop unused workflow wiring
+
+Run Prettier with --check in dry mode so the lint job reports formatting
+problems instead of committing and pushing "Prettified Code!" fixes with
+the workflow token.
+
+Lint every tracked JSON file individually, including files under hidden
+directories that the globstar pattern skipped, and fail when the file
+list cannot be read.
+
+Use the slug from the app information action directly. The override step
+read inputs.slug, which neither workflow declares. Also remove the unused
+build output and the BUILD_FROM build argument, which had no producer
+and no consumer.
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Install dependencies before copying runtime scripts
