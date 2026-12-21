@@ -1,7 +1,10 @@
 # Changelog since v7.1.0
+- Merge pull request #1144 from homeassistant-apps/ci/deploy-tested-revision 
+- Merge branch 'main' into ci/deploy-tested-revision 
 - Merge pull request #1143 from homeassistant-apps/ci/read-only-lint
 
 ci: check formatting without writing and remove unused workflow wiring 
+- Merge branch 'main' into ci/deploy-tested-revision 
 - Merge branch 'main' into ci/read-only-lint 
 - Merge pull request #1142 from homeassistant-apps/build/cache-dependency-layer
 
@@ -10,6 +13,7 @@ build: reuse the dependency layer when startup scripts change
 
 # Conflicts:
 #	cloudflared/Dockerfile 
+- Merge branch 'main' into ci/deploy-tested-revision 
 - Merge pull request #1148 from homeassistant-apps/docs/watchdog
 
 feat: add a health check so the watchdog restarts a disconnected tunnel 
@@ -19,6 +23,7 @@ feat: add a health check so the watchdog restarts a disconnected tunnel
 docs: add the IPv6 trusted proxy range 
 - Merge branch 'main' into docs/watchdog 
 - Merge branch 'main' into docs/ipv6-trusted-proxy 
+- Merge branch 'main' into ci/deploy-tested-revision 
 - Merge branch 'main' into ci/read-only-lint 
 - Merge branch 'main' into build/cache-dependency-layer 
 - Merge pull request #1149 from homeassistant-apps/renovate/major-app-base-image
@@ -52,6 +57,7 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 - Mount build script instead of copying it
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Merge branch 'main' into ci/deploy-tested-revision 
 - Merge branch 'main' into ci/read-only-lint 
 - Merge branch 'main' into build/cache-dependency-layer 
 - Merge branch 'main' into docs/ipv6-trusted-proxy 
@@ -163,6 +169,24 @@ List fd0c:ac1e:2100::/48 next to 172.30.33.0/24 and explain when the
 IPv6 entry matters.
 
 Fixes #1128
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Publish edge images only from the commit CI tested
+
+A workflow_run deploy builds github.sha, which is the tip of main when
+the CI run finished, not the commit that CI tested. When several pushes
+land close together, a deploy can publish a commit whose own CI has not
+finished, and fork pull requests from a branch named main pass the
+branch filter.
+
+Run the information job only for successful push or workflow_dispatch CI
+runs on this repository's main branch, and only while the tested
+head_sha is still github.sha. Give skipped runs their own concurrency
+group so they cannot cancel a pending deploy.
+
+Push both tags with Buildx instead of loading the image and running two
+docker push commands. Disable provenance so each tag remains a single
+image manifest, as published today.
 
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Make CI lint read-only and drop unused workflow wiring
