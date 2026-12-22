@@ -1,4 +1,6 @@
 # Changelog since v7.1.0
+- Merge pull request #1160 from homeassistant-apps/refactor/simplify-startup-scripts 
+- Merge branch 'main' into refactor/simplify-startup-scripts 
 - Merge pull request #1159 from homeassistant-apps/test/share-shell-helpers
 
 test: share shell test helpers 
@@ -10,6 +12,31 @@ ci: ShellCheck the health check script
 - Merge pull request #1157 from homeassistant-apps/docs/fix-typos-and-names
 
 docs: fix typos, outdated names and option lists 
+- refactor: simplify startup scripts
+
+- Read Home Assistant's .storage/http settings map through one shared
+  jq function instead of two copies of the version 1/2/3 logic.
+- Find the proxy settings (storage first, then the YAML http: key) and
+  compute the missing trusted proxies in one jq call. Warning texts are
+  unchanged.
+- runWithRetry: every caller passed 4 attempts and a 2s delay, so fix
+  them and keep only the description argument.
+- checkConnectivity loops over the five endpoints, and createDNS routes
+  external_hostname and the additional hosts in one loop. Log texts are
+  unchanged.
+- Rename _get_tunnel_name to getTunnelName and drop its own
+  set -o pipefail.
+- Define the generated config path once as CLOUDFLARED_CONFIG_FILE.
+- Start a local tunnel with plain "run". The launcher passed
+  bashio::config 'tunnel_name', which is the string "null" when the
+  option is unset; cloudflared used the tunnel ID from the config
+  either way.
+
+New cases cover DNS routing with and without external_hostname, the
+connectivity warnings, the YAML fallback when storage has no settings
+map, and an http: !include that is not checked.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - test: share shell test helpers
 
 Two suites each had a copy of run_test and assert_eq, and the other two
