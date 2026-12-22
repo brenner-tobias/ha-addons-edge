@@ -1,4 +1,8 @@
 # Changelog since v7.1.0
+- Merge pull request #1163 from homeassistant-apps/fix/reject-duplicate-hostnames
+
+Reject duplicate route hostnames 
+- Merge branch 'main' into fix/reject-duplicate-hostnames 
 - Merge pull request #1162 from homeassistant-apps/fix/reconcile-tunnel-create
 
 Recover a tunnel created by a failed create attempt 
@@ -6,6 +10,14 @@ Recover a tunnel created by a failed create attempt
 - Merge pull request #1161 from homeassistant-apps/fix/proxy-cidr-containment
 
 Accept trusted proxy ranges that contain the app networks 
+- fix: reject duplicate route hostnames
+
+A hostname listed in both external_hostname and additional_hosts, or
+twice in additional_hosts, produced duplicate ingress rules. Cloudflared
+uses the first matching rule, so the later service was silently ignored.
+Fail validation with a clear message instead.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - fix: recover a tunnel created by a failed create attempt
 
 If `cloudflared tunnel create` failed after Cloudflare had created the
