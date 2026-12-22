@@ -1,4 +1,30 @@
 # Changelog since v7.1.0
+- Merge pull request #1162 from homeassistant-apps/fix/reconcile-tunnel-create
+
+Recover a tunnel created by a failed create attempt 
+- Merge branch 'main' into fix/reconcile-tunnel-create 
+- Merge pull request #1161 from homeassistant-apps/fix/proxy-cidr-containment
+
+Accept trusted proxy ranges that contain the app networks 
+- fix: recover a tunnel created by a failed create attempt
+
+If `cloudflared tunnel create` failed after Cloudflare had created the
+tunnel, for example because the response was lost, every retry failed
+because the name was taken, and the app exited asking the user to delete
+the tunnel. After a failed attempt, fetch the credentials of the existing
+tunnel instead, like the startup recovery does.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- fix: accept trusted proxy ranges containing the app networks
+
+The startup check compared trusted_proxies entries with the app networks
+as exact strings, so broader ranges such as 172.30.0.0/16 produced a
+false "may reject Cloudflared requests" warning. Parse the entries as IP
+networks and warn only for app networks that no trusted network
+contains. A single network instead of a list is also accepted, like
+Home Assistant does.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Merge pull request #1160 from homeassistant-apps/refactor/simplify-startup-scripts 
 - Merge branch 'main' into refactor/simplify-startup-scripts 
 - Merge pull request #1159 from homeassistant-apps/test/share-shell-helpers
