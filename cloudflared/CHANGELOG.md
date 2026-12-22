@@ -1,4 +1,12 @@
 # Changelog since v7.1.0
+- Merge pull request #1165 from homeassistant-apps/docs/issue-form-redaction
+
+Ask to remove secrets from issue reports 
+- Merge branch 'main' into docs/issue-form-redaction 
+- Merge pull request #1164 from homeassistant-apps/build/verify-cloudflared-checksum
+
+Verify the cloudflared binary against pinned checksums 
+- Merge branch 'main' into build/verify-cloudflared-checksum 
 - Merge pull request #1163 from homeassistant-apps/fix/reject-duplicate-hostnames
 
 Reject duplicate route hostnames 
@@ -10,6 +18,27 @@ Recover a tunnel created by a failed create attempt
 - Merge pull request #1161 from homeassistant-apps/fix/proxy-cidr-containment
 
 Accept trusted proxy ranges that contain the app networks 
+- docs: ask to remove secrets from issue reports
+
+The bug report form asked for the whole app configuration and the complete
+log, but only vaguely mentioned hiding sensitive information. Name the
+tunnel_token and Cloudflare login URLs explicitly, so they are not posted
+publicly.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- build: verify the cloudflared binary against pinned checksums
+
+The build downloaded the cloudflared release binary without any
+integrity check. Pin the SHA256 of the amd64 and aarch64 binaries in the
+Dockerfile and verify the download with sha256sum, so a changed or
+corrupted release asset fails the build. Unsupported architectures now
+fail explicitly.
+
+A Renovate regex manager updates the checksums through the
+github-release-attachments datasource in the same automerged pull
+request as the version.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - fix: reject duplicate route hostnames
 
 A hostname listed in both external_hostname and additional_hosts, or
