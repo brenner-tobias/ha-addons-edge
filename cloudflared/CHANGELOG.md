@@ -1,4 +1,8 @@
 # Changelog since v7.1.0
+- Merge pull request #1166 from homeassistant-apps/docs/link-license
+
+Link to the license instead of copying it 
+- Merge branch 'main' into docs/link-license 
 - Merge pull request #1165 from homeassistant-apps/docs/issue-form-redaction
 
 Ask to remove secrets from issue reports 
@@ -18,6 +22,13 @@ Recover a tunnel created by a failed create attempt
 - Merge pull request #1161 from homeassistant-apps/fix/proxy-cidr-containment
 
 Accept trusted proxy ranges that contain the app networks 
+- docs: link to the license instead of copying it
+
+README.md and DOCS.md each contained a full copy of the MIT license text,
+and DOCS.md named a different copyright holder than LICENSE.md. Link to
+LICENSE.md instead, so there is a single source.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - docs: ask to remove secrets from issue reports
 
 The bug report form asked for the whole app configuration and the complete
