@@ -1,4 +1,30 @@
 # Changelog since v7.1.0
+- Merge pull request #1167 from homeassistant-apps/feature/tunnel-token-secrets-env
+
+cloudflared: support Home Assistant secrets for tunnel tokens 
+- docs: disambiguate app /config folder and token parameter note
+
+Clarify that /config inside this app is its own app_config folder, not the
+Home Assistant configuration directory, and note that the remote tunnel token
+is now passed via TUNNEL_TOKEN.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- docs: clarify Home Assistant config path for secrets
+
+Document /homeassistant as the current Home Assistant config directory and retain /config as a compatibility path.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- Merge branch 'main' into feature/tunnel-token-secrets-env 
+- docs: format tunnel token migration steps
+
+Use ordered-list formatting accepted by the Markdown linter and apply the repository Prettier style.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
+- feat: support Home Assistant secrets for tunnel tokens
+
+Mask tunnel_token in app configuration, guide existing remote-tunnel users through migration, and fail fast on empty or malformed secret references. Pass the resolved token to cloudflared via TUNNEL_TOKEN instead of command-line arguments.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com> 
 - Merge pull request #1166 from homeassistant-apps/docs/link-license
 
 Link to the license instead of copying it 

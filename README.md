@@ -98,10 +98,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[addon-cloudflared]: https://github.com/homeassistant-apps/app-cloudflared/tree/13a46d8
-[addon-doc-cloudflared]: https://github.com/homeassistant-apps/app-cloudflared/blob/13a46d8/README.md
+[addon-cloudflared]: https://github.com/homeassistant-apps/app-cloudflared/tree/65efa8e
+[addon-doc-cloudflared]: https://github.com/homeassistant-apps/app-cloudflared/blob/65efa8e/README.md
 [cloudflared-issue]: https://github.com/homeassistant-apps/app-cloudflared/issues
-[cloudflared-version-shield]: https://img.shields.io/badge/version-13a46d8-blue.svg
+[cloudflared-version-shield]: https://img.shields.io/badge/version-65efa8e-blue.svg
 [cloudflared-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
 [cloudflared-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 [gitlabci-shield]: https://gitlab.com/brenner-tobias/ha-addons-edge/badges/master/pipeline.svg
